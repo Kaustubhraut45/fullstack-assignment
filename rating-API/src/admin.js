@@ -16,7 +16,7 @@ router.get('/dashboard', async (req,res)=>{
   }catch(e){ console.error(e); res.status(500).json({message:'Server error'}); }
 });
 
-// add user (admin or normal or owner)
+// add user 
 router.post('/users',
   body('name').isLength({min:20,max:60}),
   body('email').isEmail(),
@@ -53,7 +53,7 @@ router.get('/users', async (req,res)=>{
   }catch(e){ console.error(e); res.status(500).json({message:'Server error'}); }
 });
 
-// user details (include rating if owner)
+// user details
 router.get('/users/:id', async (req,res)=>{
   try{
     const id = req.params.id;
