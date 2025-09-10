@@ -7,7 +7,7 @@ const { body, validationResult } = require('express-validator');
 const router = express.Router();
 
 router.post('/signup',
-  body('name').isLength({min:15,max:60}),
+  body('name').isLength({min:20,max:60}),
   body('email').isEmail(),
   body('address').isLength({max:400}).optional({nullable:true}),
   body('password').isLength({min:8,max:16}).matches(/[A-Z]/).matches(/[^A-Za-z0-9]/),
